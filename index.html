@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>İyi ki Doğdun Zübeyde!</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f4f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2d3436;
+            text-align: center;
+        }
+
+        #game-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 480px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #0984e3;
+            margin-bottom: 5px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .intro {
+            color: #636e72;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .input-area {
+            margin: 20px 0;
+        }
+
+        input {
+            padding: 12px;
+            width: 70px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #0984e3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #74b9ff;
+        }
+
+        #feedback-text {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            min-height: 60px;
+            color: #2d3436;
+            line-height: 1.6;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        /* Kazanma Ekranı */
+        #final-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s;
+        }
+
+        .big-cake { font-size: 100px; margin-bottom: 10px; }
+        .age-14 {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #0984e3;
+            line-height: 1;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="play-view">
+            <h1>ZÜBEYDE</h1>
+            <p class="intro">Biraz melodi, biraz "Son Yaz" ve senin için küçük bir oyun...</p>
+            
+            <div class="input-area">
+                <p>1 ile 100 arası bir sayı seç, bakalım tutturabilecek misin?</p>
+                <input type="number" id="userGuess" min="1" max="100">
+                <button onclick="checkGame()">Tahmin Et</button>
+            </div>
+            
+            <div id="feedback-text">Şarkıların dilinden bir sayı gir...</div>
+        </div>
+
+        <div id="final-view">
+            <div class="big-cake">🎂</div>
+            <div class="age-14">14</div>
+            <h2 style="color: #0984e3;">İyi Ki Doğdun!</h2>
+            <p>Hayatın bir DKTT şarkısı kadar samimi olsun Zübeyde.</p>
+        </div>
+    </div>
+
+    <script>
+        const target = Math.floor(Math.random() * 100) + 1;
+        let thanksReceived = 0;
+
+        // DKTT, Madrigal, Adamlar ve Son Yaz temalı YÜKSELTME (BÜYÜT) mesajları
+        const higherLyrics = [
+            "DKTT - 'Madem' bu kadar az girdin, biraz daha YUKARI çıkmalısın (Daha BÜYÜK).",
+            "Madrigal - 'Seni Dert Etmeler' ama bu sayı çok aşağıda kaldı, YÜKSELT (Daha BÜYÜK).",
+            "Akgün Gökalp Taşkın der ki: 'Bizim dünyamızda küçük hesaplar olmaz', BÜYÜT (Daha BÜYÜK).",
+            "Yüzyüzeyken Konuşuruz - 'Dinle beni bi', sayı biraz daha ARTIRILMALI (Daha BÜYÜK).",
+            "Pinhani - 'Dünyadan Uzak' ama sayıya yakınsın, biraz daha YUKARI (Daha BÜYÜK)."
+        ];
+
+        // DÜŞÜRME (KÜÇÜLT) mesajları
+        const lowerLyrics = [
+            "DKTT - 'Yapma N'olursun', bu kadar yüksekten uçma, biraz KÜÇÜLT (Daha KÜÇÜK).",
+            "Adamlar - 'Zombi' gibi çok daldın, sayıyı biraz AZALT (Daha KÜÇÜK).",
+            "Savcı Selim Savcı adaletiyle söylüyorum: Sayı fazla çıktı, DÜŞÜR (Daha KÜÇÜK).",
+            "DKTT - 'Gitme' ama bu sayıdan gitmelisin, biraz daha AŞAĞI (Daha KÜÇÜK).",
+            "Madrigal - 'Dip'te değiliz ama çok tepedeyiz, sayıyı biraz KÜÇÜLT (Daha KÜÇÜK)."
+        ];
+
+        // 5 Tane Özel Teşekkür Mesajı
+
+        function checkGame() {
+            const val = parseInt(document.getElementById('userGuess').value);
+            const feedback = document.getElementById('feedback-text');
+            const playView = document.getElementById('play-view');
+            const finalView = document.getElementById('final-view');
+
+            if (isNaN(val) || val < 1 || val > 100) {
+                feedback.innerText = "1-100 arası bir sayı gir!";
+                return;
+            }
+
+            if (val === target) {
+                playView.style.display = 'none';
+                finalView.style.display = 'flex';
+                document.body.style.backgroundColor = "#e1f5fe";
+            } else {
+                let showThanks = Math.random() > 0.6 && thanksReceived < 5;
+                let hint = "";
+                let songMsg = "";
+
+                if (val < target) {
+                    songMsg = higherLyrics[Math.floor(Math.random() * higherLyrics.length)];
+                    hint = " (Daha BÜYÜK)";
+                } else {
+                    songMsg = lowerLyrics[Math.floor(Math.random() * lowerLyrics.length)];
+                    hint = " (Daha KÜÇÜK)";
+                }
+
+                if (showThanks) {
+                    feedback.innerText = thankYouMessages[thanksReceived] + hint;
+                    thanksReceived++;
+                } else {
+                    feedback.innerText = songMsg;
+                }
+            }
+            document.getElementById('userGuess').value = "";
+        }
+    </script>
+</body>
+</html>
